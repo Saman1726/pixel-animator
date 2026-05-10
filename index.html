@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pixel Art Animator</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#007aff">
+</head>
+<body>
+    <h1>Pixel Art Animator</h1>
+    <div id="main-container">
+        <div id="controls">
+            <h2>Color</h2>
+            <div id="color-picker-container">
+                <input type="color" id="color-picker" value="#000000">
+            </div>
+
+            <h2>Animation</h2>
+            <div id="animation-controls">
+                <button id="play-pause-btn">Play</button>
+                <button id="add-frame-btn">Add Frame</button>
+                <button id="prev-frame-btn">&lt; Prev</button>
+                <span id="frame-indicator">Frame 1 / 1</span>
+                <button id="next-frame-btn">Next &gt;</button>
+            </div>
+
+            <h2>Tools</h2>
+            <div id="tool-controls">
+                 <button id="clear-frame-btn">Clear Frame</button>
+                 <label for="speed-slider">Speed: <span id="speed-value">10</span> FPS</label>
+                 <input type="range" id="speed-slider" min="1" max="30" value="10">
+
+                 <button id="save-btn">Save to File</button>
+                 <label for="load-input" id="load-label">Load from File</label>
+                 <input type="file" id="load-input" accept=".json" style="display: none;">
+            </div>
+        </div>
+        <canvas id="animationCanvas"></canvas>
+    </div>
+    <script src="script.js"></script>
+    <script>
+        // Register the service worker to enable offline functionality
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('service-worker.js').then(registration => {
+                    console.log('ServiceWorker registration successful with scope: ', registration.scope);
+                }, err => {
+                    console.log('ServiceWorker registration failed: ', err);
+                });
+            });
+        }
+    </script>
+</body>
+</html>
+
